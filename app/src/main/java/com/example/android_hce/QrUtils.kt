@@ -12,16 +12,17 @@ import java.util.Base64
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 
-private const val algorithm1 = "HmacSHA256" //隠すべき
+private const val algorithm1 = BuildConfig.ALGORITHM1
 
-private const val algorithm2 = "HmacSHA1" //隠すべき
+private const val algorithm2 = BuildConfig.ALGORITHM2
 
-private const val algorithm3 = "HmacMD5" //隠すべき
+private const val algorithm3 = BuildConfig.ALGORITHM3
+
+private const val key = BuildConfig.HMAC_KEY
 
 
 
-fun hmacCaculate(message: ByteArray): ByteArray? { // timestampとnonceをByte列で渡す
-    val key = BuildConfig.HMAC_KEY
+fun hmacCaculate(message: ByteArray): ByteArray? {
     val keyByte = key.toByteArray(Charsets.UTF_8)
     require(key.isNotEmpty()) { "HMAC_KEY is empty" }
     require(message.isNotEmpty()) { "message is empty" }
@@ -31,7 +32,7 @@ fun hmacCaculate(message: ByteArray): ByteArray? { // timestampとnonceをByte�
         val keySpecAl2 = SecretKeySpec(keyByte, algorithm2)
         val keySpecAl3 = SecretKeySpec(keyByte, algorithm3)
 
-        val hmacAl1 = Mac.getInstance(algorithm1) //変数名変更　hmacAl1 他の変数も変更
+        val hmacAl1 = Mac.getInstance(algorithm1)
         val hmacAl2 = Mac.getInstance(algorithm2)
         val hmacAl3 = Mac.getInstance(algorithm3)
 

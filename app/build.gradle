@@ -6,7 +6,10 @@ plugins {
 def localProps = new Properties()
 file("$rootDir/local.properties").withInputStream { localProps.load(it) }
 def VERIFIER_FRONTEND_URL = localProps.getProperty('VERIFIER_FRONTEND_URL', '')
-def HMAC_KEY          = localProps.getProperty('HMAC_KEY', '')
+def HMAC_KEY  = localProps.getProperty('HMAC_KEY', '')
+def ALGORITHM1 = localProps.getProperty('ALGORITHM1' , '')
+def ALGORITHM2 = localProps.getProperty('ALGORITHM2' , '')
+def ALGORITHM3 = localProps.getProperty('ALGORITHM3' , '')
 
 android {
     namespace 'com.example.android_hce'
@@ -22,6 +25,9 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField 'String', 'VERIFIER_FRONTEND_URL', "\"${VERIFIER_FRONTEND_URL}\""
         buildConfigField 'String', 'HMAC_KEY', "\"${HMAC_KEY}\""
+        buildConfigField 'String' , 'ALGORITHM1' , "\"${ALGORITHM1}\""
+        buildConfigField 'String' , 'ALGORITHM2' , "\"${ALGORITHM2}\""
+        buildConfigField 'String' , 'ALGORITHM3' , "\"${ALGORITHM3}\""
     }
 
     buildTypes {
