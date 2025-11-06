@@ -8,6 +8,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -21,12 +22,12 @@ class MainActivity : AppCompatActivity() {
 
         lifecycleScope.launch{
             repeatOnLifecycle(Lifecycle.State.STARTED){
-                while(true){
+                while(isActive){
                     val bmp: Bitmap = generateQrBitmap()
 
                     qrView.setImageBitmap(bmp)
 
-                    val waitMs = getNextInterval(5)
+                    val waitMs = getNextInterval(1)
                     delay(waitMs)
                 }
             }
