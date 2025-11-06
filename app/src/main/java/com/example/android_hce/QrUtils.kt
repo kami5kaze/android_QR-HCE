@@ -55,16 +55,15 @@ fun generateQrBitmap(
     size: Int = 512,
     ecLevel: ErrorCorrectionLevel = ErrorCorrectionLevel.M,
     marginModules: Int = 2 ,
-    timeStamp: Long = getTimeStamp(1)
+    timeStamp: Long = getTimeStamp(1) ,
+    nonce: String = randomToken(16) ,
+    baseUrl: String = BuildConfig.VERIFIER_FRONTEND_URL
 ): Bitmap {
-    val nonce = randomToken(16)
     val message = "$timeStamp:$nonce" .toByteArray()
     val hmac = hmacCaculate(message)
     val hmacBase64 = Base64.getUrlEncoder().withoutPadding().encodeToString(hmac)
 
-    val payload = BuildConfig.VERIFIER_FRONTEND_URL
-
-    val url = "$payload/home?ts=$timeStamp&nonce=$nonce&hmac=$hmacBase64"
+    val url = "$baseUrl/home?ts=$timeStamp&nonce=$nonce&hmac=$hmacBase64"
 
     val hints = mapOf(
         EncodeHintType.CHARACTER_SET to "UTF-8",
